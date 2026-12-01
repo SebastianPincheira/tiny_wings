@@ -32,6 +32,20 @@ public:
      *
      * @param x Position in the x-axis.
      */
+    float getTheoreticalHeight(float x) const;
+
+    /**
+     * @brief Returns the derivative of the theoretical height at x
+     *
+     * @param x Position in the x-axis.
+     */
+    float getTheoreticalDerivative(float x) const;
+
+    /**
+     * @brief Returns the center of a player laying over the graph of f at (x,f(x)).
+     *
+     * @param x Position in the x-axis.
+     */
     float getHeight(float x) const;
 
     /**

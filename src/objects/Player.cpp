@@ -88,3 +88,8 @@ const World &Player::getWorld() const
 {
     return m_world;
 }
+
+float Player::getRadius() const
+{
+    return m_radius;
+}

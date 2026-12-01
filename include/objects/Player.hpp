@@ -10,11 +10,12 @@ class World;
 class Player
 {
 private:
-    sf::Vector2f m_q{};               ///< Playe's position.
-    sf::Vector2f m_p{};               ///< Player's velocity.
-    bool m_falling{false};            ///< Weather the player is falling faster. Tuggled by the user.
-    World &m_world;                   ///< The world the player inhabits.
-    bool touchedFloorLastIter{false}; ///< Weather the player touched the floor on it's previous position.
+    sf::Vector2f m_q{};                    ///< Playe's position.
+    sf::Vector2f m_p{};                    ///< Player's velocity.
+    bool m_falling{false};                 ///< Weather the player is falling faster. Tuggled by the user.
+    World &m_world;                        ///< The world the player inhabits.
+    bool touchedFloorLastIter{false};      ///< Weather the player touched the floor on it's previous position.
+    float m_radius{Config::PLAYER_RADIUS}; ///< The radius of the player for the render and the physics.
 
 public:
     /**
@@ -90,4 +91,9 @@ public:
      * @brief Gets a constant reference to the world the player inhabits.
      */
     const World &getWorld() const;
+
+    /**
+     * @brief Gets a copy of the radius of the player.
+     */
+    float getRadius() const;
 };

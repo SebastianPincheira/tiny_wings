@@ -5,14 +5,36 @@ World::World(float width, float player_q_x, float player_q_y, float player_p_x, 
 {
 }
 
-float World::getHeight(float x) const
+float World::getTheoreticalHeight(float x) const
 {
     return std::sin(x);
 }
 
+float World::getTheoreticalDerivative(float x) const
+{
+    // We use upwind difference scheme
+    const float eps{Config::epsilon};
+    return (getTheoreticalHeight(x + eps) - getTheoreticalHeight(x))/eps;
+}
+
+float World::getHeight(float x) const
+{
+    // we use first order Taylor series to approximate the contact point. f(y) = a(y-x)+b.
+    const float a{getTheoreticalDerivative(x)};
+    const float r{m_player.getRadius()};
+    // x-axis value where the circular player touches the first order approximation of the floor.
+    const float x_o = x + r * a / std::sqrt(a * a + 1);
+    // The sqrt term correspnds to how much higher the center should be than the surface.
+    return getTheoreticalHeight(x_o) + std::sqrt(r * r - (x_o - x) * (x_o - x));
+}
+
 sf::Vector2f World::getTangent(float x)
 {
-    const sf::Vector2f t{1, std::cos(x)};
+    const float a{getTheoreticalDerivative(x)};
+    const float r{m_player.getRadius()};
+    // x-axis value where the circular player touches the first order approximation of the floor.
+    const float x_o = x + r * a / std::sqrt(a * a + 1);
+    const sf::Vector2f t{1, getTheoreticalDerivative(x_o)};
     return Utils::normalize(t);
 }
 
@@ -33,7 +55,7 @@ void World::generateFloor(float x_i, float x_f, float dx)
     for (int n{0}; x_i + n * dx <= x_f; ++n)
     {
         const float x{x_i + n * dx};
-        const float fx{getHeight(x)};
+        const float fx{getTheoreticalHeight(x)};
         const sf::Vertex top{{x, fx}};
         const sf::Vertex bot{{x, fx - width}};
 
