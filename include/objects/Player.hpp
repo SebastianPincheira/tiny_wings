@@ -96,4 +96,6 @@ public:
      * @brief Gets a copy of the radius of the player.
      */
     float getRadius() const;
+
+    void setFalling(bool falling);
 };

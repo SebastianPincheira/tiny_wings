@@ -49,14 +49,21 @@ void Player::redirect(float dt)
     sf::Vector2f acceleration;
     const sf::Vector2f tangent{m_world.getTangent(m_q.x)};
 
+    //======
+    setFalling(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)); // This part will be modified later. It will have to interact with a model that makes the decision
+    //======
+
+    const sf::Vector2f actual_gravity{
+        m_falling ? Config::FAST_FALLING_COEFFICIENT * m_world.gravity() : m_world.gravity()
+    };
     if (getHeight() >= Config::epsilon) // Not touching floor currently
     {
-        acceleration = m_world.gravity();
+        acceleration = actual_gravity;
     }
     else // Touching floor currently
     {
         float tangentAccelerationNorm{
-            Utils::dot(m_world.gravity(), tangent)};
+            Utils::dot(actual_gravity, tangent)};
         acceleration = tangentAccelerationNorm * tangent;
 
         if (not touchedFloorLastIter)
@@ -78,10 +85,12 @@ void Player::redirect(float dt)
     if (m_p.x < Config::MIN_X_SPEED)
     {
         sf::Vector2f restauration_direction;
-        if (getHeight() >= Config::epsilon){
+        if (getHeight() >= Config::epsilon)
+        {
             restauration_direction = sf::Vector2f(1.f, 0.f);
         }
-        else{
+        else
+        {
             restauration_direction = tangent;
         }
         restoration_force = Config::STIFFNESS * (m_p.x - Config::MIN_X_SPEED) * (m_p.x - Config::MIN_X_SPEED) * restauration_direction;
@@ -107,4 +116,9 @@ const World &Player::getWorld() const
 float Player::getRadius() const
 {
     return m_radius;
+}
+
+void Player::setFalling(bool falling)
+{
+    m_falling = falling;
 }

@@ -10,22 +10,12 @@ Game::Game(float q_x, float q_y, float p_x, float p_y, bool headless, float widt
 
 void Game::run()
 {
-    if (m_headless)
-    {
-        sf::Clock logic_clock;
-        while (true)
-        { // I need to implement Python events.
-            if (logic_clock.getElapsedTime() >= logic_period)
-            {
-                const sf::Time dt = logic_clock.restart();
-                update(dt.asSeconds());
-            }
-        }
-    }
-    else
+    std::optional<sf::RenderWindow> window;
+    std::optional<sf::Clock> render_clock;
+    if (not m_headless)
     {
         const sf::Vector2f ratio{1920.f, -1080.f};
-        sf::RenderWindow window(
+        window.emplace(
             sf::VideoMode(
                 {static_cast<unsigned int>(ratio.x),
                  static_cast<unsigned int>(-ratio.y)}),
@@ -34,24 +24,24 @@ void Game::run()
             {0.f, -(1.f / 20.f) * ratio.y / 4.f},
             (1.f / 10.f) * ratio);
 
-        window.setVerticalSyncEnabled(true);
-        window.setView(view);
+        window->setVerticalSyncEnabled(true);
+        window->setView(view);
+        render_clock.emplace();
+    }
 
-        sf::Clock logic_clock;
-        sf::Clock render_clock;
-        while (window.isOpen())
+    sf::Clock logic_clock;
+    while (not window || window->isOpen())
+    {
+        if (window)
+            processEvents(*window);
+
+        if (logic_clock.getElapsedTime() >= logic_period)
         {
-            processEvents(window);
-
-            if (logic_clock.getElapsedTime() >= logic_period)
-            {
-                const sf::Time dt = logic_clock.restart();
-                update(dt.asSeconds());
-            }
-            if (render_clock.getElapsedTime() >= render_period)
-            {
-                render(window);
-            }
+            const sf::Time dt = logic_clock.restart();
+            update(dt.asSeconds());
         }
+
+        if (window && render_clock->getElapsedTime() >= render_period)
+            render(*window);
     }
 }
