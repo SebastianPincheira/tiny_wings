@@ -72,15 +72,30 @@ void Player::redirect(float dt)
             m_p = Utils::sign(Utils::dot(m_p, tangent)) * getSpeed() * tangent;
         }
     };
-    m_p += dt * acceleration;
+
+    // We incentivise the player to not go less than MIN_X_SPEED
+    sf::Vector2f restoration_force{0, 0};
+    if (m_p.x < Config::MIN_X_SPEED)
+    {
+        sf::Vector2f restauration_direction;
+        if (getHeight() >= Config::epsilon){
+            restauration_direction = sf::Vector2f(1.f, 0.f);
+        }
+        else{
+            restauration_direction = tangent;
+        }
+        restoration_force = Config::STIFFNESS * (m_p.x - Config::MIN_X_SPEED) * (m_p.x - Config::MIN_X_SPEED) * restauration_direction;
+    }
+    m_p += dt * (acceleration + restoration_force);
 }
 
 void Player::move(float dt)
 {
     updateTouchedFloorLastIter();
     m_q += dt * m_p;
+
+    // Movement correction (in case of going through wall)
     if (getHeight() < 0)
-        // Fix this correction method. It is ass lol (too unstable for consecutive collisions).
         m_q.y -= getHeight();
 }
 

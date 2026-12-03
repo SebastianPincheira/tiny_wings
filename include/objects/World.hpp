@@ -49,7 +49,7 @@ public:
     float getHeight(float x) const;
 
     /**
-     * @brief Returns the tangent vector to the floor given by d/dt|_x (t,f(t)).
+     * @brief Returns the unit tangent vector to the floor given by d/dt|_x (t,f(t)).
      *
      * @param x x-axis value at which the tangent is calculated.
      */

@@ -7,14 +7,14 @@ World::World(float width, float player_q_x, float player_q_y, float player_p_x, 
 
 float World::getTheoreticalHeight(float x) const
 {
-    return std::sin(x);
+    return 4 * std::sin(x/4);
 }
 
 float World::getTheoreticalDerivative(float x) const
 {
     // We use upwind difference scheme
-    const float eps{Config::epsilon};
-    return (getTheoreticalHeight(x + eps) - getTheoreticalHeight(x))/eps;
+    const float h{Config::epsilon};
+    return (-3*getTheoreticalHeight(x) + 4*getTheoreticalHeight(x+h/2) - getTheoreticalHeight(x+h))/h;
 }
 
 float World::getHeight(float x) const
