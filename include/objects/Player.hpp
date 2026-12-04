@@ -97,5 +97,13 @@ public:
      */
     float getRadius() const;
 
+    /**
+     * @brief Update the truth value of weather the player is falling faster or not (tiggered by the player).
+     */
     void setFalling(bool falling);
+
+    /**
+     * @brief Update the truth value of weather the player is falling faster or not (determinned by the player).
+     */
+    bool getFalling() const;
 };

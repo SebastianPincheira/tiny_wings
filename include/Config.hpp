@@ -11,15 +11,15 @@ namespace Config
     constexpr bool HEADLESS{false};        ///< Weather to run the game headless mode
 
     // Visuals
-    constexpr float PLAYER_RADIUS{2.0f}; ///< The radius of the (circular) player.
-    constexpr float WORLD_WIDTH{50};     ///< Width of the world
-    constexpr float MIN_SCREEN_HEIGHT{80.f} ; ///< The minimum height of the screen. 
+    constexpr float PLAYER_RADIUS{2.0f};     ///< The radius of the (circular) player.
+    constexpr float WORLD_WIDTH{50};         ///< Width of the world
+    constexpr float MIN_SCREEN_HEIGHT{80.f}; ///< The minimum height of the screen.
 
     // Physics
     constexpr float GRAVITY{9.80665f};              ///< Gravity used for the physics.
-    constexpr float ELLASTICITY{0.3f};              ///< Ellasticity of the playe-world colisions.
+    constexpr float ELLASTICITY{0.1f};              ///< Ellasticity of the playe-world colisions.
     constexpr float STIFFNESS{3.0f};                ///< The player cannot go backwards, if it does, it collides with an invissible spring with this stffness.
-    constexpr float MIN_X_SPEED{3.0f};              ///< If player x-axis speed goes below this, it will be incentivised to go faster.
+    constexpr float MIN_X_SPEED{10.0f};             ///< If player x-axis speed goes below this, it will be incentivised to go faster.
     constexpr float FAST_FALLING_COEFFICIENT{4.0f}; ///< How many times faster the player falls when it triggers "falling".
 
     // Maths

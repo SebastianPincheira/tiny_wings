@@ -54,29 +54,29 @@ void Player::redirect(float dt)
     //======
 
     const sf::Vector2f actual_gravity{
-        m_falling ? Config::FAST_FALLING_COEFFICIENT * m_world.gravity() : m_world.gravity()
-    };
+        m_falling ? Config::FAST_FALLING_COEFFICIENT * m_world.gravity() : m_world.gravity()};
     if (getHeight() >= Config::epsilon) // Not touching floor currently
     {
         acceleration = actual_gravity;
     }
     else // Touching floor currently
     {
-        float tangentAccelerationNorm{
-            Utils::dot(actual_gravity, tangent)};
-        acceleration = tangentAccelerationNorm * tangent;
-
         if (not touchedFloorLastIter)
         {
+            acceleration = actual_gravity;
             const sf::Vector2f p_parallel{Utils::dot(m_p, tangent) * tangent};
             const sf::Vector2f p_perp{m_p - p_parallel};
             m_p = p_parallel - Config::ELLASTICITY * p_perp;
         }
-        else if (
-            Utils::normalize(m_p).y <= Utils::sign(m_p.x) * Utils::normalize(tangent).y // Touching and touched floor, slope incresing.
-        )
-        { // We correct the tangent to fit the slope.
-            m_p = Utils::sign(Utils::dot(m_p, tangent)) * getSpeed() * tangent;
+        else // Touched the floor and is touching the floor
+        {
+            float tangentAccelerationNorm{
+                Utils::dot(actual_gravity, tangent)};
+            acceleration = tangentAccelerationNorm * tangent;
+            if (
+                Utils::normalize(m_p).y <= Utils::sign(m_p.x) * Utils::normalize(tangent).y // Touching and touched floor, slope incresing.
+            )
+                m_p = Utils::sign(Utils::dot(m_p, tangent)) * getSpeed() * tangent; // We correct the tangent to fit the slope.
         }
     };
 
@@ -93,7 +93,7 @@ void Player::redirect(float dt)
         {
             restauration_direction = tangent;
         }
-        restoration_force = Config::STIFFNESS * (m_p.x - Config::MIN_X_SPEED) * (m_p.x - Config::MIN_X_SPEED) * restauration_direction;
+        restoration_force = Config::STIFFNESS * (Config::MIN_X_SPEED - m_p.x) * restauration_direction;
     }
     m_p += dt * (acceleration + restoration_force);
 }
@@ -121,4 +121,9 @@ float Player::getRadius() const
 void Player::setFalling(bool falling)
 {
     m_falling = falling;
+}
+
+bool Player::getFalling() const
+{
+    return m_falling;
 }

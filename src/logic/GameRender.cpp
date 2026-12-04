@@ -9,19 +9,9 @@ void Game::render(sf::RenderWindow &window)
     const float height{-(Utils::abs(m_world.getHeight(player.q().x) - player.q().y) + Config::MIN_SCREEN_HEIGHT)};
     const float width{height * ratio.x / ratio.y};
 
-    /*
-    sf::View view{
-        {player.q().x + width / 3.f,
-            (m_world.getHeight(player.q().x) + player.q().y) / 2.f},
-        sf::Vector2f{width, height}};
-    window.setView(view);
-    */
-
     window.clear(sf::Color::Black);
 
     // View prepare
-    // const float height{Utils::abs(m_world.getHeight(player.q().x) - player.q().y + 4.f / Config::epsilon) * 1.1f};
-    // const float width{height * ratio.x / ratio.y};
     sf::View view(
         {player.q().x + width / 3.f, (m_world.getHeight(player.q().x) + player.q().y) / 2.f},
         sf::Vector2f{width, height});
@@ -30,7 +20,10 @@ void Game::render(sf::RenderWindow &window)
     // PLayer prepare
     sf::CircleShape shape(radius);
     shape.setOrigin({radius, radius});
-    shape.setFillColor(sf::Color(100, 250, 50));
+    if (player.getFalling())
+        shape.setFillColor(sf::Color(245, 66, 66));
+    else
+        shape.setFillColor(sf::Color(66, 66, 245));
     shape.setPosition(player.q());
 
     // world prepare
