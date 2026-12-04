@@ -7,7 +7,7 @@ World::World(float width, float player_q_x, float player_q_y, float player_p_x, 
 
 float World::getTheoreticalHeight(float x) const
 {
-    return 4 * std::sin(x/4);
+    return 8 * std::sin(x/8);
 }
 
 float World::getTheoreticalDerivative(float x) const

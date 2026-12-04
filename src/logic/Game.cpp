@@ -14,18 +14,12 @@ void Game::run()
     std::optional<sf::Clock> render_clock;
     if (not m_headless)
     {
-        const sf::Vector2f ratio{1920.f, -1080.f};
         window.emplace(
             sf::VideoMode(
-                {static_cast<unsigned int>(ratio.x),
-                 static_cast<unsigned int>(-ratio.y)}),
+                {static_cast<unsigned int>(Config::WINDOW_WIDTH),
+                 static_cast<unsigned int>(Config::WINDOW_HEIGHT)}),
             "Tiny Wings");
-        sf::View view(
-            {0.f, -(1.f / 20.f) * ratio.y / 4.f},
-            (1.f / 10.f) * ratio);
-
         window->setVerticalSyncEnabled(true);
-        window->setView(view);
         render_clock.emplace();
     }
 
