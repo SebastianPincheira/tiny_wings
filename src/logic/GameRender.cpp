@@ -2,46 +2,44 @@
 
 void Game::render(sf::RenderWindow &window)
 {
-    const Player &player{m_world.getPlayer()};
-    const float radius{player.getRadius()};
-    sf::VertexArray &floor{m_world.getFloor()};
-    constexpr sf::Vector2f ratio{Config::WINDOW_WIDTH, -Config::WINDOW_HEIGHT};
-    const float height{-(Utils::abs(m_world.getHeight(player.q().x) - player.q().y) + Config::MIN_SCREEN_HEIGHT)};
-    const float width{height * ratio.x / ratio.y};
+    const sf::Vector2f centerView{
+        m_renderState.getViewCenter()[0],
+        m_renderState.getViewCenter()[1]};
+    const sf::Vector2f viewDimensions{
+        m_renderState.getViewDimensions()[0],
+        m_renderState.getViewDimensions()[1]};
+    const float playerRadius{
+        m_renderState.getPlayerRadius()};
+    const sf::Color playerColor{
+        m_renderState.getPlayerColor()[0],
+        m_renderState.getPlayerColor()[1],
+        m_renderState.getPlayerColor()[2]};
+    const sf::Vector2f playerPos{
+        m_renderState.getPlayerPos()[0],
+        m_renderState.getPlayerPos()[1],
+    };
 
     window.clear(sf::Color::Black);
 
     // View prepare
-    sf::View view(
-        {player.q().x + width / 3.f, (m_world.getHeight(player.q().x) + player.q().y) / 2.f},
-        sf::Vector2f{width, height});
+    sf::View view(centerView, viewDimensions);
     window.setView(view);
 
     // PLayer prepare
-    sf::CircleShape shape(radius);
-    shape.setOrigin({radius, radius});
-    if (player.getFalling())
-        shape.setFillColor(sf::Color(245, 66, 66));
-    else
-        shape.setFillColor(sf::Color(66, 66, 245));
-    shape.setPosition(player.q());
+    sf::CircleShape shape(playerRadius);
+    shape.setOrigin({playerRadius, playerRadius});
+    shape.setFillColor(playerColor);
+    shape.setPosition(playerPos);
 
-    // world prepare
-    /**
-     * We render the world via chunks of width equal the width of the view.
-     * We render 3 chunks at a time: a central chunk where the player is, one behind and one in front.
-     * The render gets updated only when the player leaves the central chunk.
-     */
-    float previous_center_of_chunk{floor.getBounds().getCenter().x};
-    if (
-        floor.getVertexCount() == 0 or
-        Utils::abs(view.getCenter().x - previous_center_of_chunk) >= 0.5f * width)
+    // Floor prepare
+    sf::VertexArray floor{sf::PrimitiveType::TriangleStrip};
+    for (std::size_t n{0}; n < m_renderState.getFloor().size(); ++n)
     {
-        float dx{0.1};
-        float left_margin{view.getCenter().x - width / 2.f};
-        float x_i{left_margin - width};
-        float x_f{left_margin + 4.f * width};
-        m_world.generateFloor(x_i, x_f, dx);
+        floor.append(
+            sf::Vertex{
+                sf::Vector2f{
+                    m_renderState.getFloor()[n][0],
+                    m_renderState.getFloor()[n][1]}});
     }
 
     // Draw

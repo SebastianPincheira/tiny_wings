@@ -4,6 +4,7 @@
 #include <SFML/Graphics.hpp>
 #include <SFML/Window.hpp>
 #include "objects/World.hpp"
+#include "objects/RenderState.hpp"
 #include "Config.hpp"
 #include <iostream>
 
@@ -11,6 +12,7 @@ class Game
 {
 private:
     World m_world;
+    RenderState m_renderState;
     bool m_headless{};
 
 public:
@@ -19,4 +21,9 @@ public:
     void processEvents(sf::Window &window) const;
     void update(float dt);
     void render(sf::RenderWindow &window);
+
+    const World &getWorld() const
+    {
+        return m_world;
+    }
 };

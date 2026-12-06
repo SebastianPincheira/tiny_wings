@@ -10,4 +10,6 @@ namespace Utils
     sf::Vector2f normalize(const sf::Vector2f &v);
     float sign(float x);
     float abs(float x);
+    float max(float x, float y);
+    float min(float x, float y);
 }

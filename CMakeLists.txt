@@ -20,6 +20,7 @@ add_executable(TinyWings
     src/logic/Utils.cpp
     src/objects/Player.cpp
     src/objects/World.cpp
+    src/objects/RenderState.cpp
     src/logic/Game.cpp
     src/logic/GameEvents.cpp
     src/logic/GameRender.cpp
