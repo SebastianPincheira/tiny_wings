@@ -14,7 +14,7 @@ namespace Config
     constexpr float PLAYER_RADIUS{2.0f};        ///< The radius of the (circular) player.
     constexpr float WORLD_WIDTH{50};            ///< Width of the world
     constexpr float MIN_SCREEN_HEIGHT{80.f};    ///< The minimum height of the screen.
-    constexpr float MOVING_WINDOW_WEIGHT{0.99f}; ///< We use ADAM inspired moving windows to make screen movements smooth. This are the weights.
+    constexpr float MOVING_WINDOW_WEIGHT{0.75f}; ///< We use ADAM inspired moving windows to make screen movements smooth. This are the weights.
 
     // Physics
     constexpr float GRAVITY{9.80665f};              ///< Gravity used for the physics.

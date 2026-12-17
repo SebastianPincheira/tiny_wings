@@ -21,7 +21,8 @@ void RenderState::updateViewDimensions()
     const float height{-(Utils::abs(m_min_floor_height_smooth - playerPos.y) + Config::MIN_SCREEN_HEIGHT)};
     const float width{height * ratio.x / ratio.y};
 
-    m_viewDimensions = Vec2{width, height};
+    m_viewDimensions = {
+        Config::MOVING_WINDOW_WEIGHT * m_viewDimensions + (1 - Config::MOVING_WINDOW_WEIGHT) * Vec2{width, height}};
 }
 
 void RenderState::updateViewCenter()
@@ -30,7 +31,8 @@ void RenderState::updateViewCenter()
     const float viewCenter_x{playerPos.x + m_viewDimensions.x / 3.f};
     const float viewCenter_y{(m_min_floor_height_smooth + playerPos.y) / 2.f};
 
-    m_viewCenter = Vec2{viewCenter_x, viewCenter_y};
+    m_viewCenter = {
+        Config::MOVING_WINDOW_WEIGHT * m_viewCenter + (1 - Config::MOVING_WINDOW_WEIGHT) * Vec2{viewCenter_x, viewCenter_y}};
 }
 
 void RenderState::updatePlayerColor()
@@ -134,8 +136,9 @@ void RenderState::updateMinFloor()
         min_floor_height = Utils::min(
             min_floor_height, m_game.getWorld().getTheoreticalHeight(left_margin + dx * n));
     }
+    float smoot_parameter{0.99};
     m_min_floor_height_smooth = {
-        Config::MOVING_WINDOW_WEIGHT * m_min_floor_height_smooth + (1 - Config::MOVING_WINDOW_WEIGHT) * min_floor_height};
+        smoot_parameter * m_min_floor_height_smooth + (1 - smoot_parameter) * min_floor_height};
 }
 
 const float RenderState::getMinFloorHeight() const
