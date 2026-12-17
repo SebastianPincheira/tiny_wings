@@ -25,6 +25,8 @@ add_executable(TinyWings
     src/logic/GameEvents.cpp
     src/logic/GameRender.cpp
     src/logic/GameUpdate.cpp
+    src/objects/RenderState.cpp
+    src/logic/Vec2.cpp
 )
 target_include_directories(TinyWings PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(TinyWings PRIVATE cxx_std_20)

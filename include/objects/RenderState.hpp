@@ -2,6 +2,7 @@
 
 #include "Config.hpp"
 #include "logic/Utils.hpp"
+#include "logic/Vec2.hpp"
 
 class Game;
 
@@ -9,16 +10,16 @@ class RenderState
 {
 private:
     Game &m_game;                              ///< The world the player inhabits.
-    std::array<float, 2> m_viewCenter;         ///< Center of the view.
-    std::array<float, 2> m_prevViewCenter;     ///< The previous value of the center (when floor was las generated).
-    std::array<float, 2> m_viewDimensions;     ///< Dimensions of the view. First coordinate is horizontal, second is vertical.
+    Vec2 m_viewCenter{0.f,0.f};         ///< Center of the view.
+    Vec2 m_prevViewCenter{0.f,0.f};     ///< The previous value of the center (when floor was las generated).
+    Vec2 m_viewDimensions{1.f,1.f};     ///< Dimensions of the view. First coordinate is horizontal, second is vertical.
     std::array<std::uint8_t, 3> m_playerColor; ///< Color of the player.
     float m_playerRadius;                      ///< The radius of the player.
-    std::array<float, 2> m_playerPos;          ///< Possition of the player.
-    std::vector<std::array<float, 2>> m_floor; ///< triangle strip of the floor.
+    Vec2 m_playerPos;          ///< Possition of the player.
+    std::vector<Vec2> m_floor; ///< triangle strip of the floor.
     float m_worldWidth{Config::WORLD_WIDTH};   ///< Width of the world.
 
-    float m_min_floor_height; ///< Minimum height of the surface on screen.
+    float m_min_floor_height_smooth{0.f}; ///< Minimum height of the surface on screen (ADAM inspired exponential moving average).
 
     void updateViewCenter();
     void updateViewDimensions();
@@ -31,7 +32,7 @@ private:
      * The render gets updated only when the player leaves the central chunk.
      */
     void updateFloor();
-    void updateMinimumValue();
+    void updateMinFloor();
 
 public:
     RenderState(Game &game);
@@ -39,12 +40,13 @@ public:
     void update();
 
     const Game &getGame() const;
-    const std::array<float, 2> getViewCenter() const;
-    const std::array<float, 2> getPrevViewCenter() const;
-    const std::array<float, 2> getViewDimensions() const;
+    const Vec2 getViewCenter() const;
+    const Vec2 getPrevViewCenter() const;
+    const Vec2 getViewDimensions() const;
     const std::array<std::uint8_t, 3> getPlayerColor() const;
     const float getPlayerRadius() const;
-    const std::array<float, 2> getPlayerPos() const;
+    const Vec2 getPlayerPos() const;
     const float getWorldWidth() const;
-    const std::vector<std::array<float, 2>> &getFloor() const;
+    const std::vector<Vec2> &getFloor() const;
+    const float getMinFloorHeight() const;
 };
