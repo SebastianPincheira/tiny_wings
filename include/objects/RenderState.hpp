@@ -1,8 +1,8 @@
 #pragma once
 
 #include "Config.hpp"
-#include "logic/Utils.hpp"
-#include "logic/Vec2.hpp"
+#include "utils/Utils.hpp"
+#include "utils/Vec2.hpp"
 
 class Game;
 

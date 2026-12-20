@@ -16,18 +16,19 @@ FetchContent_Declare(SFML
 FetchContent_MakeAvailable(SFML)
 
 add_executable(TinyWings 
-    src/main.cpp
-    src/logic/Utils.cpp
-    src/objects/Player.cpp
-    src/objects/World.cpp
-    src/objects/RenderState.cpp
     src/logic/Game.cpp
     src/logic/GameEvents.cpp
     src/logic/GameRender.cpp
     src/logic/GameUpdate.cpp
+    src/main.cpp
+    src/objects/Player.cpp
     src/objects/RenderState.cpp
-    src/logic/Vec2.cpp
+    src/objects/RenderState.cpp
+    src/objects/World.cpp
+    src/utils/Utils.cpp
+    src/utils/Vec2.cpp
 )
+
 target_include_directories(TinyWings PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
 target_compile_features(TinyWings PRIVATE cxx_std_20)
 target_link_libraries(TinyWings PRIVATE SFML::Graphics)

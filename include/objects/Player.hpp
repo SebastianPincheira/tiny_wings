@@ -3,7 +3,7 @@
 #include <SFML/Graphics.hpp>
 #include <cmath>
 #include "Config.hpp"
-#include "logic/Utils.hpp"
+#include "utils/Utils.hpp"
 
 class World;
 

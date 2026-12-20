@@ -1,7 +1,7 @@
 #pragma once
 
 #include <SFML/Graphics.hpp>
-#include "logic/Utils.hpp"
+#include "utils/Utils.hpp"
 #include "Config.hpp"
 #include "objects/Player.hpp"
 #include <iostream>

@@ -1,4 +1,4 @@
-#include "logic/Vec2.hpp"
+#include "utils/Vec2.hpp"
 
 Vec2::Vec2() = default;
 
