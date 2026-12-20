@@ -1,6 +1,5 @@
 #pragma once
 
-#include <SFML/Graphics.hpp>
 #include "utils/Utils.hpp"
 #include "Config.hpp"
 #include "objects/Player.hpp"
@@ -10,7 +9,7 @@
 struct World
 {
 private:
-    sf::Vector2f m_gravity{0, -Config::GRAVITY}; ///< Gravity of the world.
+    Vec2 m_gravity{0, -Config::GRAVITY}; ///< Gravity of the world.
     Player m_player;                             ///< The player in the world.
 
 public:
@@ -50,12 +49,12 @@ public:
      *
      * @param x x-axis value at which the tangent is calculated.
      */
-    sf::Vector2f getTangent(float x);
+    Vec2 getTangent(float x);
 
     /**
      * @brief Returns constant reference to the gravity of the world.
      */
-    const sf::Vector2f& gravity() const;
+    const Vec2& gravity() const;
 
     /**
      * @brief Returns a constant reference to the player in the world.
@@ -66,4 +65,6 @@ public:
      * @brief Returns a reference to the player in the world.
      */
     Player &getPlayer();
+
+    
 };

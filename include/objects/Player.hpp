@@ -1,17 +1,17 @@
 #pragma once
 
-#include <SFML/Graphics.hpp>
 #include <cmath>
 #include "Config.hpp"
 #include "utils/Utils.hpp"
+#include "utils/Vec2.hpp"
 
 class World;
 
 class Player
 {
 private:
-    sf::Vector2f m_q{};                    ///< Playe's position.
-    sf::Vector2f m_p{};                    ///< Player's velocity.
+    Vec2 m_q{};                    ///< Playe's position.
+    Vec2 m_p{};                    ///< Player's velocity.
     bool m_falling{false};                 ///< Weather the player is falling faster. Tuggled by the user.
     World &m_world;                        ///< The world the player inhabits.
     bool touchedFloorLastIter{false};      ///< Weather the player touched the floor on it's previous position.
@@ -65,22 +65,22 @@ public:
     /**
      * @brief Gets a constant reference to the position of the player.
      */
-    const sf::Vector2f &q() const;
+    const Vec2 &q() const;
 
     /**
      * @brief Gets a reference to the position of the player.
      */
-    sf::Vector2f &q();
+    Vec2 &q();
 
     /**
      * @brief Gets a constant reference to the velocity of the player.
      */
-    const sf::Vector2f &p() const;
+    const Vec2 &p() const;
 
     /**
      * @brief Gets a reference to the velocity of the player.
      */
-    sf::Vector2f &p();
+    Vec2 &p();
 
     /**
      * @brief Updates the state of `touchedFloorLastIter` to reflect the state of the player on the last iter.

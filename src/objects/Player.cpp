@@ -8,7 +8,7 @@ Player::Player(float q_x, float q_y, float p_x, float p_y, World &world)
 
 float Player::getSpeed() const
 {
-    return Utils::norm(m_p);
+    return m_p.norm();
 }
 float Player::getRotation() const
 {
@@ -19,22 +19,22 @@ float Player::getHeight() const
     return m_q.y - m_world.getHeight(m_q.x);
 }
 
-const sf::Vector2f &Player::q() const
+const Vec2 &Player::q() const
 {
     return m_q;
 }
 
-sf::Vector2f &Player::q()
+Vec2 &Player::q()
 {
     return m_q;
 }
 
-const sf::Vector2f &Player::p() const
+const Vec2 &Player::p() const
 {
     return m_p;
 }
 
-sf::Vector2f &Player::p()
+Vec2 &Player::p()
 {
     return m_p;
 }
@@ -46,14 +46,14 @@ void Player::updateTouchedFloorLastIter()
 
 void Player::redirect(float dt)
 {
-    sf::Vector2f acceleration;
-    const sf::Vector2f tangent{m_world.getTangent(m_q.x)};
+    Vec2 acceleration;
+    const Vec2 tangent{m_world.getTangent(m_q.x)};
 
     //======
     setFalling(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::Space)); // This part will be modified later. It will have to interact with a model that makes the decision
     //======
 
-    const sf::Vector2f actual_gravity{
+    const Vec2 actual_gravity{
         m_falling ? Config::FAST_FALLING_COEFFICIENT * m_world.gravity() : m_world.gravity()};
     if (getHeight() >= Config::epsilon) // Not touching floor currently
     {
@@ -64,30 +64,30 @@ void Player::redirect(float dt)
         if (not touchedFloorLastIter)
         {
             acceleration = actual_gravity;
-            const sf::Vector2f p_parallel{Utils::dot(m_p, tangent) * tangent};
-            const sf::Vector2f p_perp{m_p - p_parallel};
+            const Vec2 p_parallel{(m_p * tangent) * tangent};
+            const Vec2 p_perp{m_p - p_parallel};
             m_p = p_parallel - Config::ELLASTICITY * p_perp;
         }
         else // Touched the floor and is touching the floor
         {
             float tangentAccelerationNorm{
-                Utils::dot(actual_gravity, tangent)};
+                actual_gravity * tangent};
             acceleration = tangentAccelerationNorm * tangent;
             if (
-                Utils::normalize(m_p).y <= Utils::sign(m_p.x) * Utils::normalize(tangent).y // Touching and touched floor, slope incresing.
+                m_p.normalized().y <= Utils::sign(m_p.x) * tangent.normalized().y // Touching and touched floor, slope incresing.
             )
-                m_p = Utils::sign(Utils::dot(m_p, tangent)) * getSpeed() * tangent; // We correct the tangent to fit the slope.
+                m_p = Utils::sign(m_p * tangent) * getSpeed() * tangent; // We correct the tangent to fit the slope.
         }
     };
 
     // We incentivise the player to not go less than MIN_X_SPEED
-    sf::Vector2f restoration_force{0, 0};
+    Vec2 restoration_force{0, 0};
     if (m_p.x < Config::MIN_X_SPEED)
     {
-        sf::Vector2f restauration_direction;
+        Vec2 restauration_direction;
         if (getHeight() >= Config::epsilon)
         {
-            restauration_direction = sf::Vector2f(1.f, 0.f);
+            restauration_direction = Vec2(1.f, 0.f);
         }
         else
         {

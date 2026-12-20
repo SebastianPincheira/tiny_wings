@@ -28,17 +28,17 @@ float World::getHeight(float x) const
     return getTheoreticalHeight(x_o) + std::sqrt(r * r - (x_o - x) * (x_o - x));
 }
 
-sf::Vector2f World::getTangent(float x)
+Vec2 World::getTangent(float x)
 {
     const float a{getTheoreticalDerivative(x)};
     const float r{m_player.getRadius()};
     // x-axis value where the circular player touches the first order approximation of the floor.
     const float x_o = x + r * a / std::sqrt(a * a + 1);
-    const sf::Vector2f t{1, getTheoreticalDerivative(x_o)};
-    return Utils::normalize(t);
+    const Vec2 t{1, getTheoreticalDerivative(x_o)};
+    return t.normalized();
 }
 
-const sf::Vector2f &World::gravity() const
+const Vec2 &World::gravity() const
 {
     return m_gravity;
 }

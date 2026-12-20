@@ -14,6 +14,13 @@ Vec2 Vec2::operator+(const Vec2 &rhs) const
         y + rhs.y};
 }
 
+Vec2 Vec2::operator-(const Vec2 &rhs) const
+{
+    return {
+        x - rhs.x,
+        y - rhs.y};
+}
+
 float Vec2::operator*(const Vec2 &rhs) const
 {
     return x * rhs.x + y * rhs.y;
@@ -27,4 +34,10 @@ float Vec2::norm() const
 Vec2 Vec2::normalized() const
 {
     return (*this) / (this->norm());
+}
+
+void Vec2::operator+=(const Vec2 &rhs)
+{
+    x += rhs.x;
+    y += rhs.y;
 }

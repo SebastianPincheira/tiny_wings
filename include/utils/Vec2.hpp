@@ -29,6 +29,14 @@ struct Vec2
     Vec2 operator+(const Vec2 &rhs) const;
 
     /**
+     * @brief Substracts a Vec2 to the current Vec2.
+     *
+     * @param rhs Vec2 being substracted.
+     * @returns A copy of the result.
+     */
+    Vec2 operator-(const Vec2 &rhs) const;
+
+    /**
      * @brief Inner product of current Vec2 with some other Vec2
      *
      * @param rhs Vec2 to multiply with.
@@ -47,6 +55,13 @@ struct Vec2
      *
      */
     Vec2 normalized() const;
+
+    /**
+     * @brief Define the += operation for Vec2 by casting it component wise.
+     *
+     * @param rhs Vec2 to add to the current definition.
+     */
+    void operator+=(const Vec2 &rhs);
 };
 
 /**
