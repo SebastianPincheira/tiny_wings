@@ -5,8 +5,8 @@
 #include <SFML/Window.hpp>
 #include "objects/World.hpp"
 #include "objects/RenderState.hpp"
+#include "utils/Vec2.hpp"
 #include "Config.hpp"
-#include <iostream>
 
 class Game
 {

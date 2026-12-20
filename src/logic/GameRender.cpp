@@ -1,23 +1,21 @@
 #include "logic/Game.hpp"
 
+const sf::Vector2f Vec2toVector2f(const Vec2 &vec)
+{
+    return {vec.x, vec.y};
+}
+
 void Game::render(sf::RenderWindow &window)
 {
-    const sf::Vector2f centerView{
-        m_renderState.getViewCenter().x,
-        m_renderState.getViewCenter().y};
-    const sf::Vector2f viewDimensions{
-        m_renderState.getViewDimensions().x,
-        m_renderState.getViewDimensions().y};
+    const sf::Vector2f centerView{Vec2toVector2f(m_renderState.getViewCenter())};
+    const sf::Vector2f viewDimensions{Vec2toVector2f(m_renderState.getViewDimensions())};
     const float playerRadius{
         m_renderState.getPlayerRadius()};
     const sf::Color playerColor{
         m_renderState.getPlayerColor()[0],
         m_renderState.getPlayerColor()[1],
         m_renderState.getPlayerColor()[2]};
-    const sf::Vector2f playerPos{
-        m_renderState.getPlayerPos().x,
-        m_renderState.getPlayerPos().y,
-    };
+    const sf::Vector2f playerPos{Vec2toVector2f(m_renderState.getPlayerPos())};
 
     window.clear(sf::Color::Black);
 

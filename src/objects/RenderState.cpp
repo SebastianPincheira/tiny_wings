@@ -9,10 +9,17 @@ RenderState::RenderState(Game &game)
 
 {
     Vec2 playerPos{m_game.getWorld().getPlayer().q().x, m_game.getWorld().getPlayer().q().y};
+
+    const float height{-(Utils::abs(m_game.getWorld().getHeight(playerPos.x) - playerPos.y) + Config::MIN_SCREEN_HEIGHT)};
+    const float width{height * ratio.x / ratio.y};
+
+    m_viewDimensions = Vec2{width, height};
+
     const float viewCenter_x{playerPos.x + m_viewDimensions.x / 3.f};
     const float viewCenter_y{(m_min_floor_height_smooth + playerPos.y) / 2.f};
 
-    m_prevViewCenter = Vec2{viewCenter_x, viewCenter_y};
+    m_viewCenter = Vec2{viewCenter_x, viewCenter_y};
+    m_prevViewCenter = m_viewCenter;
 }
 
 void RenderState::updateViewDimensions()

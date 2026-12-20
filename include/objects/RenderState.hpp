@@ -9,15 +9,15 @@ class Game;
 class RenderState
 {
 private:
-    Game &m_game;                              ///< The world the player inhabits.
-    Vec2 m_viewCenter{0.f,0.f};         ///< Center of the view.
-    Vec2 m_prevViewCenter{0.f,0.f};     ///< The previous value of the center (when floor was las generated).
-    Vec2 m_viewDimensions{1.f,1.f};     ///< Dimensions of the view. First coordinate is horizontal, second is vertical.
-    std::array<std::uint8_t, 3> m_playerColor; ///< Color of the player.
-    float m_playerRadius;                      ///< The radius of the player.
-    Vec2 m_playerPos;          ///< Possition of the player.
-    std::vector<Vec2> m_floor; ///< triangle strip of the floor.
-    float m_worldWidth{Config::WORLD_WIDTH};   ///< Width of the world.
+    Game &m_game;                                ///< The world the player inhabits.
+    Vec2 m_viewCenter;                 ///< Center of the view.
+    Vec2 m_prevViewCenter;             ///< The previous value of the center (when floor was las generated).
+    Vec2 m_viewDimensions; ///< Dimensions of the view. First coordinate is horizontal, second is vertical.
+    std::array<std::uint8_t, 3> m_playerColor;   ///< Color of the player.
+    float m_playerRadius;                        ///< The radius of the player.
+    Vec2 m_playerPos;                            ///< Possition of the player.
+    std::vector<Vec2> m_floor;                   ///< triangle strip of the floor.
+    float m_worldWidth{Config::WORLD_WIDTH};     ///< Width of the world.
 
     float m_min_floor_height_smooth{0.f}; ///< Minimum height of the surface on screen (ADAM inspired exponential moving average).
 
