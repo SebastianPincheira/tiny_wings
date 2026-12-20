@@ -16,10 +16,12 @@ namespace Random
         return std::mt19937{ss};
     }
 
-    inline std::mt19937 mt{generate()};
-
-    inline int diceRoll(int min, int max)
+    inline int diceRoll(int min, int max, std::mt19937 mt)
     {
-        return std::uniform_int_distribution{min, max}(mt);
+        return std::uniform_int_distribution<std::size_t>{min, max}(mt);
+    }
+    inline float uniform(float min, float max, std::mt19937 mt)
+    {
+        return std::uniform_real_distribution<float>{min, max}(mt);
     }
 }

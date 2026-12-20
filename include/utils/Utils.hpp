@@ -8,4 +8,5 @@ namespace Utils
     float abs(float x);
     float max(float x, float y);
     float min(float x, float y);
+    float power(float lhs, unsigned int rhs);
 }

@@ -34,4 +34,14 @@ namespace Utils
         else
             return x;
     }
+
+    float power(float lhs, unsigned int rhs)
+    {
+        int result{1};
+        for (int counter{0}; counter<rhs;++counter)
+        {
+            result *= lhs;
+        }
+        return result;
+    }
 }
