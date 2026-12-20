@@ -42,20 +42,9 @@ void Game::render(sf::RenderWindow &window)
                     m_renderState.getFloor()[n].y}});
     }
 
-    const float minFloorHeight{m_renderState.getMinFloorHeight()};
-
-    sf::VertexArray minFloorLine{sf::PrimitiveType::Lines};
-    minFloorLine.append(sf::Vertex{
-        sf::Vector2f{-100000.f, minFloorHeight},
-        sf::Color::Red});
-    minFloorLine.append(sf::Vertex{
-        sf::Vector2f{100000.f, minFloorHeight},
-        sf::Color::Red});
-
     // Draw
     window.draw(shape);
     window.draw(floor);
-    window.draw(minFloorLine);
 
     window.display();
 }

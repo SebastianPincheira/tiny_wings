@@ -1,5 +1,5 @@
 #pragma once
-
+#include <SFML/Window/Keyboard.hpp>
 #include <cmath>
 #include "Config.hpp"
 #include "utils/Utils.hpp"
