@@ -18,7 +18,7 @@ namespace Config
                                           "perlin"}[1]};
     constexpr float LATTICE_SEPARATION{50.f}; ///< How far are point from eachother in the llatice for Perlin noise.
     constexpr float LATTICE_GRADIENTS{0.5f};  ///< Lattice points gradients get sammpled in LG * {-1,1}.
-    constexpr float HILL_HEIGHTS{10.f};       ///< Lattice points valued get sampled uniformely in HH * [-1,1).
+    constexpr float HILL_HEIGHTS{20.f};       ///< Lattice points valued get sampled uniformely in HH * [-1,1).
 
     // Visuals
     constexpr float PLAYER_RADIUS{2.0f};         ///< The radius of the (circular) player.

@@ -4,7 +4,7 @@ constexpr sf::Time logic_period{sf::seconds(1.f / Config::LOGIC_HZ)};
 constexpr sf::Time render_period{sf::seconds(1.f / Config::RENDER_HZ)};
 
 Game::Game(float q_x, float q_y, float p_x, float p_y, bool headless, float width, std::uint64_t seed)
-    : m_world{q_x, q_y, p_x, p_y, *this}, m_headless{headless}, m_renderState{*this}, m_seed{seed}
+    : m_world{q_x, q_y, p_x, p_y, *this}, m_headless{headless}, m_renderState{*this, width}, m_seed{seed}
 {
 }
 
@@ -37,6 +37,6 @@ void Game::run()
 
         if (window && render_clock->getElapsedTime() >= render_period)
             m_renderState.update();
-            render(*window);
+        render(*window);
     }
 }

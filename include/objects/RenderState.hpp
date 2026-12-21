@@ -17,7 +17,7 @@ private:
     float m_playerRadius;                        ///< The radius of the player.
     Vec2 m_playerPos;                            ///< Possition of the player.
     std::vector<Vec2> m_floor;                   ///< triangle strip of the floor.
-    float m_worldWidth{Config::WORLD_WIDTH};     ///< Width of the world.
+    float m_worldWidth;     ///< Width of the world.
 
     float m_min_floor_height_smooth{0.f}; ///< Minimum height of the surface on screen (ADAM inspired exponential moving average).
 
@@ -35,7 +35,7 @@ private:
     void updateMinFloor();
 
 public:
-    RenderState(Game &game);
+    RenderState(Game &game, float worldWidth);
 
     void update();
 

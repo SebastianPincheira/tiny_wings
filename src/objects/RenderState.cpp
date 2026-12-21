@@ -3,8 +3,9 @@
 
 constexpr sf::Vector2f ratio{Config::WINDOW_WIDTH, -Config::WINDOW_HEIGHT};
 
-RenderState::RenderState(Game &game)
+RenderState::RenderState(Game &game, float worldWidth)
     : m_game{game},
+      m_worldWidth{worldWidth},
       m_playerRadius{m_game.getWorld().getPlayer().getRadius()}
 
 {
