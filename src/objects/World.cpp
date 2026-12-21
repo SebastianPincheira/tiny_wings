@@ -1,20 +1,22 @@
 #include "objects/World.hpp"
+#include "logic/Game.hpp"
 
-World::World(float player_q_x, float player_q_y, float player_p_x, float player_p_y)
-    :m_player{player_q_x, player_q_y, player_p_x, player_p_y, *this}
+World::World(float player_q_x, float player_q_y, float player_p_x, float player_p_y, Game &game)
+    : m_player{player_q_x, player_q_y, player_p_x, player_p_y, *this}, m_game{game}
 {
 }
 
 float World::getTheoreticalHeight(float x) const
 {
-    return 8 * std::sin(x/8) - x/10.f;
+    Floors::FloorFunction floor{Floors::floorFunctions[Config::FLOOR_LOGIC]};
+    return floor(x, m_game.getSeed());
 }
 
 float World::getTheoreticalDerivative(float x) const
 {
     // We use upwind difference scheme
     const float h{Config::epsilon};
-    return (-3*getTheoreticalHeight(x) + 4*getTheoreticalHeight(x+h/2) - getTheoreticalHeight(x+h))/h;
+    return (-3 * getTheoreticalHeight(x) + 4 * getTheoreticalHeight(x + h / 2) - getTheoreticalHeight(x + h)) / h;
 }
 
 float World::getHeight(float x) const

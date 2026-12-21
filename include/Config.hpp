@@ -1,5 +1,8 @@
 #pragma once
 #include <numbers>
+#include <string>
+#include <array>
+#include <string_view>
 
 namespace Config
 {
@@ -9,11 +12,18 @@ namespace Config
     constexpr float LOGIC_HZ{120.f};       ///< Frequency at which the game logic runs.
     constexpr float RENDER_HZ{60.f};       ///< Frequency of the rendering (fps).
     constexpr bool HEADLESS{false};        ///< Weather to run the game headless mode
+    constexpr std::string FLOOR_LOGIC{     ///< How the floor is generated.
+                                      std::array<std::string_view, 2>{
+                                          "trigonometric",
+                                          "perlin"}[1]};
+    constexpr float LATTICE_SEPARATION{50.f}; ///< How far are point from eachother in the llatice for Perlin noise.
+    constexpr float LATTICE_GRADIENTS{0.5f};  ///< Lattice points gradients get sammpled in LG * {-1,1}.
+    constexpr float HILL_HEIGHTS{10.f};       ///< Lattice points valued get sampled uniformely in HH * [-1,1).
 
     // Visuals
-    constexpr float PLAYER_RADIUS{2.0f};        ///< The radius of the (circular) player.
-    constexpr float WORLD_WIDTH{50.f};            ///< Width of the world
-    constexpr float MIN_SCREEN_HEIGHT{80.f};    ///< The minimum height of the screen.
+    constexpr float PLAYER_RADIUS{2.0f};         ///< The radius of the (circular) player.
+    constexpr float WORLD_WIDTH{200.f};          ///< Width of the world
+    constexpr float MIN_SCREEN_HEIGHT{80.f};     ///< The minimum height of the screen.
     constexpr float MOVING_WINDOW_WEIGHT{0.95f}; ///< We use ADAM inspired moving windows to make screen movements smooth. This are the weights.
 
     // Physics

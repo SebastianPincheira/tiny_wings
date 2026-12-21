@@ -26,9 +26,9 @@ namespace Utils
         else
             return y;
     }
-    
+
     float min(float x, float y)
-        {
+    {
         if (x >= y)
             return y;
         else
@@ -37,8 +37,8 @@ namespace Utils
 
     float power(float lhs, unsigned int rhs)
     {
-        int result{1};
-        for (int counter{0}; counter<rhs;++counter)
+        float result{1};
+        for (int counter{0}; counter < rhs; ++counter)
         {
             result *= lhs;
         }

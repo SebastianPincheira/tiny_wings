@@ -27,6 +27,7 @@ add_executable(TinyWings
     src/objects/World.cpp
     src/utils/Utils.cpp
     src/utils/Vec2.cpp
+    src/objects/WorldFloors.cpp
 )
 
 target_include_directories(TinyWings PRIVATE ${CMAKE_CURRENT_SOURCE_DIR}/include)
