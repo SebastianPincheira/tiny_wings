@@ -153,3 +153,36 @@ const float RenderState::getMinFloorHeight() const
 {
     return m_min_floor_height_smooth;
 }
+
+const RenderSnap RenderState::generateRenderSnap() const
+{
+    return RenderSnap(m_playerPos, m_viewCenter, m_viewDimensions);
+}
+
+void RenderState::importRenderSnap(const RenderSnap &snap)
+{
+    m_playerPos = snap.m_playerPos;
+    m_viewCenter = snap.m_viewCenter;
+    m_viewDimensions = snap.m_viewDimensions;
+}
+
+RenderSnap::RenderSnap(Vec2 playerPos, Vec2 viewCenter, Vec2 viewDimensions)
+    : m_playerPos{playerPos}, m_viewCenter{viewCenter}, m_viewDimensions{viewDimensions}
+{
+}
+
+RenderSnap RenderSnap::operator+(const RenderSnap &rhs) const
+{
+    Vec2 playerPos{this->m_playerPos + rhs.m_playerPos};
+    Vec2 viewCenter{this->m_viewCenter + rhs.m_viewCenter};
+    Vec2 viewDimensions{this->m_viewDimensions + rhs.m_viewDimensions};
+    return RenderSnap(playerPos, viewCenter, viewDimensions);
+}
+
+RenderSnap RenderSnap::operator*(float rhs) const
+{
+    Vec2 playerPos{this->m_playerPos * rhs};
+    Vec2 viewCenter{this->m_viewCenter * rhs};
+    Vec2 viewDimensions{this->m_viewDimensions * rhs};
+    return RenderSnap(playerPos, viewCenter, viewDimensions);
+}

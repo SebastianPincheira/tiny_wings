@@ -9,8 +9,8 @@ namespace Config
     // Rednering logic
     constexpr float WINDOW_WIDTH{1920.f};  ///< The width of the window openned for the game.
     constexpr float WINDOW_HEIGHT{1080.f}; ///< The height of the window openned for the game.
-    constexpr float LOGIC_HZ{120.f};       ///< Frequency at which the game logic runs.
-    constexpr float RENDER_HZ{60.f};       ///< Frequency of the rendering (fps).
+    constexpr float LOGIC_HZ{60.f};       ///< Frequency at which the game logic runs.
+    constexpr float RENDER_HZ{30.f};       ///< Frequency of the rendering (fps).
     constexpr bool HEADLESS{false};        ///< Weather to run the game headless mode
     constexpr std::string FLOOR_LOGIC{     ///< How the floor is generated.
                                       std::array<std::string_view, 2>{

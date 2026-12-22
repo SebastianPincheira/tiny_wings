@@ -9,6 +9,10 @@
 #include "Config.hpp"
 #include "utils/Random.hpp"
 #include <cstdint>
+#include <chrono>
+
+using Clock = std::chrono::steady_clock;
+using TimeStamp = std::chrono::steady_clock::time_point;
 
 class Game
 {
